@@ -1,0 +1,35 @@
+eventNumber: 26
+
+Packs:
+
+  Main:
+    MAIN: 
+    MAIN_HASH: 19788736af2876eb96b6885bcff7140773cfb4c0
+
+  Sands Of Time:
+    SOT: 11
+    SOT_HASH: 4f29c9b19f8b82373d948d9497e56df25de5147c
+
+  Build Mart:
+    BM: 5
+    BM_HASH: 1689ac750b3f1100dd158b54f30a4e263a180d80
+
+  Hole In The Wall:
+    HITW: 
+    HITW_HASH: 8954d41f97d508d084533585c2500f3dbc361ef9
+
+  Bingo But Fast:
+    BINGO: 7
+    BINGO_HASH: 95b7ea7b73b004c722ccabb490ec4a29ad70a9ee
+
+  Main Halloween:
+    HMAIN: 20
+    HMAIN_HASH: e3234183af71d49ff6d93e8aedde009442df9254
+
+  Main Christmas:
+    CMAIN: 5
+    CMAIN_HASH: 926620aea0ca9f4c10039e29191dd3ce6aca60a4
+
+  Hole In The Wall Christmas:
+    CHITW: 3
+    CHITW_HASH: 9272ec661975e3afff7a5c220e75f39b48055f30

@@ -1,0 +1,96 @@
+name: Christmas SOT Pack
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: sot-pack
+  cancel-in-progress: true
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Christmas SOT Pack
+    runs-on: ubuntu-latest
+    outputs:
+      NEXT_VERSION: ${{ steps.get_version.outputs.next_version }}
+      EVENT_NUM: ${{ steps.get_version.outputs.event_num }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Precompute event number and SOT version
+        id: get_version
+        run: |
+          EVENT_NUM=$(grep 'eventNumber:' bmccEventNumber.txt | cut -d':' -f2 | tr -d ' ')
+          CSOT_VERSION=$(grep 'CSOT' bmccEventNumber.txt | awk '{print $2}')
+          NEXT_VERSION=$((CSOT_VERSION + 1))
+          echo "NEXT_VERSION=$NEXT_VERSION" >> $GITHUB_OUTPUT
+          echo "EVENT_NUM=$EVENT_NUM" >> $GITHUB_OUTPUT
+
+      - name: Generate README.txt
+        run: |
+          echo "Hi, this pack uses FAN-MADE assets and stolen ones from MCCI and MCC." > sotChristmasPack/README.txt
+          echo "" >> sotChristmasPack/README.txt
+          echo "We do not claim ownership of any of the assets used, taking assets from this pack is allowed however do not claim it is your own." >> sotChristmasPack/README.txt
+          echo "" >> sotChristmasPack/README.txt
+          echo "This pack is for AMCC ${{ steps.get_version.outputs.event_num }} as version #${{ steps.get_version.outputs.NEXT_VERSION }} of the Sands Of Time Pack" >> sotChristmasPack/README.txt
+
+      - name: Create SOT ZIP
+        run: |
+          rm -f AMCC-csot.zip
+          cd sotChristmasPack
+          zip -r ../AMCC-csot.zip . -x ".git/*" ".github/*"
+          cd ..
+
+      - name: Compute SHA-1 hash and save as artifact
+        run: |
+          SHA1=$(sha1sum AMCC-csot.zip | awk '{ print $1 }')
+          echo "$SHA1" > AMCC-csot.hash
+
+      - name: Upload SOT ZIP to release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: sotLatest
+          files: AMCC-csot.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload hash artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sot-hash
+          path: AMCC-csot.hash
+
+  update-version-and-hash:
+    name: Update SOT Version and Hash
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull latest main
+        run: git pull origin main
+
+      - name: Download hash artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sot-hash
+          path: .
+
+      - name: Update SOT version and hash in root file
+        run: |
+          SHA1=$(cat AMCC-csot.hash)
+          NEXT_VERSION=${{ needs.build.outputs.NEXT_VERSION }}
+          EVENT_NUM=${{ needs.build.outputs.EVENT_NUM }}
+          sed -i "s/^[[:space:]]*CSOT.*/    CSOT $NEXT_VERSION/" bmccEventNumber.txt
+          sed -i "s/^[[:space:]]*CSOT_HASH:.*/    CSOT_HASH: $SHA1/" bmccEventNumber.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bmccEventNumber.txt
+          git commit -m "Increment SOT version to $NEXT_VERSION and update hash"
+          git push origin main
