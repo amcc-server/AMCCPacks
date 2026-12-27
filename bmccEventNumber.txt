@@ -15,8 +15,8 @@ Packs:
     BM_HASH: 1689ac750b3f1100dd158b54f30a4e263a180d80
 
   Hole In The Wall:
-    HITW: 
-    HITW_HASH: 8954d41f97d508d084533585c2500f3dbc361ef9
+    HITW: 4
+    HITW_HASH: 30e5343f45083868ea742edab46f038f15b003e7
 
   Bingo But Fast:
     BINGO: 7
