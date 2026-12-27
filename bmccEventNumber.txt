@@ -27,8 +27,8 @@ Packs:
     HMAIN_HASH: e3234183af71d49ff6d93e8aedde009442df9254
 
   Main Christmas:
-    CMAIN: 5
-    CMAIN_HASH: 926620aea0ca9f4c10039e29191dd3ce6aca60a4
+    CMAIN: 6
+    CMAIN_HASH: ff60897810e50dad0dcc65de4a6034f611892d00
 
   Hole In The Wall Christmas:
     CHITW: 3
