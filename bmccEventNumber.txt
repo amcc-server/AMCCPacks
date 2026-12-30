@@ -11,8 +11,8 @@ Packs:
     SOT_HASH: 4f29c9b19f8b82373d948d9497e56df25de5147c
 
   Build Mart:
-    BM: 5
-    BM_HASH: 1689ac750b3f1100dd158b54f30a4e263a180d80
+    BM: 6
+    BM_HASH: 55d24c809c28aa15a67e7026c895c0597315ad8d
 
   Hole In The Wall:
     HITW: 4
