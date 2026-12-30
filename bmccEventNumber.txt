@@ -23,8 +23,8 @@ Packs:
     BINGO_HASH: 95b7ea7b73b004c722ccabb490ec4a29ad70a9ee
 
   Main Halloween:
-    HMAIN: 20
-    HMAIN_HASH: e3234183af71d49ff6d93e8aedde009442df9254
+    HMAIN: 21
+    HMAIN_HASH: 080762320f75c3678ca791379b55875c6011f24b
 
   Main Christmas:
     CMAIN: 6
